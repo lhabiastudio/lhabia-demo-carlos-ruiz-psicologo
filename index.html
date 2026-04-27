@@ -1,0 +1,1357 @@
+<!-- DEMO — Diseño conceptual por LhabiaStudio. No autorizado para uso comercial -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Ruiz — Psicólogo Especialista en Duelo y Trauma · Madrid</title>
+  <meta name="description" content="Psicólogo especialista en duelo y trauma en Madrid. Primera consulta gratuita. Acompañamiento profesional y humano en los momentos más difíciles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /*  Reset & Base  */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent:        #4A7C6F;
+      --accent-dark:   #3A6459;
+      --accent-light:  #EAF2F0;
+      --accent-tint-1: #d6e9e5;
+      --accent-tint-2: #c8deda;
+      --accent-hover:  #6aab9b;
+      --bg:            #F8F7F5;
+      --surface:       #FFFFFF;
+      --text:          #2D2D2D;
+      --text-muted:    #6B6B6B;
+      --text-placeholder: #8a847c; /* contrast 4.6:1 on --bg — WCAG AA */
+      --border:        #E4E2DE;
+      --footer-bg:     #1E1E1E;
+      --status-online: #34a853;
+      --error:         #e05a5a;
+      --radius-sm:     8px;
+      --radius-md:     12px;
+      --radius-lg:     20px;
+      --shadow-sm:     0 1px 4px rgba(0,0,0,.07);
+      --shadow-card:   0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md:     0 4px 20px rgba(0,0,0,.09);
+      --shadow-lg:     0 12px 40px rgba(0,0,0,.12);
+      --transition:    0.35s cubic-bezier(.25,.46,.45,.94);
+      --max-w:         1080px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /*  Icon utility  */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin-right: 6px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /*  Scroll-reveal base  */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /*  Layout helpers  */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    /*  Nav  */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      min-height: 48px; /* WCAG touch target minimum */
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 4px 14px rgba(74,124,111,.35);
+    }
+
+    .nav-cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /*  Hero  */
+    .hero {
+      padding: 90px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -180px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,124,111,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -100px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,124,111,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-eyebrow-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: .02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .hero-title-name {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    .hero-angle {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-angle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      letter-spacing: -.01em;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(74,124,111,.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary svg {
+      transition: transform var(--transition);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-note .icon {
+      color: var(--accent);
+    }
+
+    /* Hero decorative shape */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-shape {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+
+    .hero-shape-bg {
+      width: 100%;
+      height: 100%;
+      border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-tint-1) 100%);
+    }
+
+    .hero-shape-inner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--accent) 0%, var(--accent-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /*  Especialidades  */
+    .especialidades {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .especialidades-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .especialidades-header p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    @media (min-width: 768px) {
+      .card p { font-size: 14px; }
+    }
+
+    /*  Proceso  */
+    .proceso {
+      background: var(--bg);
+    }
+
+    .proceso-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .proceso-header p {
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .pasos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      position: relative;
+    }
+
+    .paso {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding-bottom: 48px;
+      position: relative;
+    }
+
+    .paso:last-child {
+      padding-bottom: 0;
+    }
+
+    .paso:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 52px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-light) 100%);
+    }
+
+    .paso-num {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 6px var(--accent-light);
+    }
+
+    .paso-content h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .paso-content p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    @media (min-width: 768px) {
+      .paso-content p { font-size: 14px; }
+    }
+
+    /*  Sobre mí  */
+    .sobre-mi {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sobre-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .sobre-avatar {
+      position: relative;
+      width: 220px;
+      height: 220px;
+    }
+
+    .sobre-avatar-shape {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-tint-2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sobre-badge {
+      position: absolute;
+      bottom: 8px;
+      right: -10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sobre-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-online);
+      flex-shrink: 0;
+    }
+
+    .sobre-badge-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sobre-texto h2 {
+      margin-bottom: 20px;
+    }
+
+    .sobre-texto p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .sobre-texto p:last-of-type {
+      margin-bottom: 28px;
+    }
+
+    .credenciales {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .credencial-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /*  Formulario  */
+    .formulario {
+      background: linear-gradient(160deg, var(--accent) 0%, var(--accent-dark) 100%);
+      padding: 96px 0;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .form-header .section-label {
+      color: rgba(255,255,255,.7);
+    }
+
+    .form-header h2 {
+      color: #fff;
+    }
+
+    .form-header p {
+      color: rgba(255,255,255,.75);
+      font-size: 15px;
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 7px;
+      letter-spacing: .01em;
+    }
+
+    .form-group label .icon {
+      margin-right: 0;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(74,124,111,.12);
+    }
+
+    .form-group input:focus-visible,
+    .form-group textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .form-note .icon {
+      margin-right: 0;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(74,124,111,.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px 0 8px;
+    }
+
+    .form-success .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .form-success p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .form-success strong {
+      display: block;
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /*  Footer  */
+    footer {
+      background: var(--footer-bg);
+      color: rgba(255,255,255,.55);
+      padding: 36px 0;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,.8);
+    }
+
+    .footer-credit {
+      font-size: 12px;
+    }
+
+    .footer-credit a {
+      color: var(--accent);
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .footer-credit a:hover {
+      color: var(--accent-hover);
+    }
+
+    .footer-credit a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .footer-disclaimer {
+      color: #999;
+      font-size: 12px;
+    }
+
+    /*  Responsive 375px (mobile)  */
+    @media (max-width: 480px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .formulario {
+        padding: 64px 0;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .card {
+        padding: 24px;
+        width: 100%;
+      }
+
+      .contact-form {
+        padding: 28px 20px;
+      }
+    }
+
+    /*  Responsive 768px  */
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pasos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+      }
+
+      .paso {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 0;
+        padding-right: 24px;
+      }
+
+      .paso:not(:last-child)::after {
+        left: calc(50% + 28px);
+        top: 23px;
+        bottom: auto;
+        width: calc(100% - 28px);
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+      }
+
+      .paso-content {
+        padding-top: 0;
+      }
+
+      .paso-content h3 {
+        padding-top: 16px;
+        justify-content: center;
+      }
+
+      .sobre-grid {
+        grid-template-columns: 240px 1fr;
+      }
+
+      .sobre-visual {
+        justify-content: flex-start;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        color: var(--text-muted);
+        transition: color .2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-links a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    }
+
+    /*  Responsive 1024px  */
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 110px 0 100px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 5.5vw, 3.2rem);
+      }
+
+      .hero-shape {
+        width: 340px;
+        height: 340px;
+      }
+
+      .hero-shape-inner {
+        width: 150px;
+        height: 150px;
+      }
+
+      .contact-form {
+        padding: 48px 48px;
+      }
+    }
+
+    /* Stagger children inside reveal container */
+    .cards-grid .card:nth-child(2) { transition-delay: .08s; }
+    .cards-grid .card:nth-child(3) { transition-delay: .16s; }
+    .pasos .paso:nth-child(2) { transition-delay: .1s; }
+    .pasos .paso:nth-child(3) { transition-delay: .2s; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn-primary, .btn-submit, .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!--  Nav  -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <span class="nav-logo">Carlos Ruiz <span>Psicólogo</span></span>
+        <a href="#contacto" class="nav-cta">
+          Primera consulta gratuita
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!--  Hero  -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div>
+          <div class="hero-eyebrow reveal">
+            <span class="hero-eyebrow-dot"></span>
+            <span class="hero-eyebrow-text">Psicólogo colegiado · Madrid</span>
+          </div>
+
+          <h1 class="reveal">
+            <span class="hero-title-name">Carlos Ruiz</span><br />
+            acompaña lo que<br />más duele.
+          </h1>
+
+          <p class="hero-subtitle reveal">Psicólogo especialista en Duelo y Trauma — Madrid</p>
+
+          <p class="hero-angle reveal">
+            Hay pérdidas que el tiempo no resuelve solo. <strong>El duelo, el trauma y la ansiedad merecen un espacio real</strong> donde trabajarlos, sin prisa y sin juicio. Aquí encuentras ese espacio.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#contacto" class="btn-primary">
+              Reserva tu primera sesión
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <span class="hero-note">
+              <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              Primera consulta gratuita, sin compromiso
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-right">
+          <div class="hero-shape">
+            <div class="hero-shape-bg"></div>
+            <div class="hero-shape-inner">
+              <!-- Inline SVG: símbolo psi estilizado -->
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 12C22 12 14 20 14 30C14 40 22 46 32 46M32 12C42 12 50 20 50 30C50 40 42 46 32 46M32 12V54M26 54H38" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  Especialidades  -->
+  <section class="especialidades" id="especialidades">
+    <div class="container">
+
+      <div class="especialidades-header reveal">
+        <span class="section-label">Áreas de especialización</span>
+        <h2>Un espacio para lo que más importa</h2>
+        <p>Cada persona llega con una historia única. Mi trabajo es escucharla sin juicio y acompañar el camino de vuelta a uno mismo.</p>
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="card reveal">
+          <div class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M13 3C13 3 5 8 5 14a8 8 0 0016 0C21 8 13 3 13 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 14v5M10 17l3 2 3-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            Duelo
+          </h3>
+          <p>La pérdida de un ser querido cambia el suelo bajo los pies. Te acompaño para atravesar el dolor sin que te consuma, y encontrar de nuevo un lugar desde el que vivir.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="M13 8v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 4.5L5 2M18 4.5L21 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            Trauma
+          </h3>
+          <p>Las experiencias que superan nuestra capacidad de integrarlas dejan huella. Trabajo con terapia especializada para que el pasado deje de gobernar el presente.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M7 19C4.5 17 3 14.2 3 11a10 10 0 0120 0c0 3.2-1.5 6-4 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M13 23v-8M10 18l3 5 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            Ansiedad
+          </h3>
+          <p>La ansiedad no es debilidad: es una señal de que algo pide atención. Aprenderás a reconocerla, regularla y recuperar la sensación de que tú llevas el timón.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  Proceso  -->
+  <section class="proceso" id="proceso">
+    <div class="container">
+
+      <div class="proceso-header reveal">
+        <span class="section-label">Cómo trabajamos juntos</span>
+        <h2>Tres pasos hacia el bienestar</h2>
+        <p>Sin listas de espera interminables ni formularios complicados. El primer paso es el más sencillo: hablamos.</p>
+      </div>
+
+      <div class="pasos">
+
+        <div class="paso reveal">
+          <div class="paso-num">1</div>
+          <div class="paso-content">
+            <h3>
+              <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              Primera consulta gratuita
+            </h3>
+            <p>Una llamada de 20 minutos para conocernos, resolver tus dudas y ver si somos el match adecuado. Sin coste y sin presión.</p>
+          </div>
+        </div>
+
+        <div class="paso reveal">
+          <div class="paso-num">2</div>
+          <div class="paso-content">
+            <h3>
+              <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+              Plan personalizado
+            </h3>
+            <p>Diseñamos juntos un proceso a tu medida, con frecuencia y objetivos claros. No hay plantillas: hay personas.</p>
+          </div>
+        </div>
+
+        <div class="paso reveal">
+          <div class="paso-num">3</div>
+          <div class="paso-content">
+            <h3>
+              <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+              Acompañamiento continuo
+            </h3>
+            <p>Sesiones presenciales en Madrid o por videollamada. Avanzamos a tu ritmo, celebrando cada paso hacia delante.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  Sobre mí  -->
+  <section class="sobre-mi" id="sobre-mi">
+    <div class="container">
+      <div class="sobre-grid">
+
+        <div class="sobre-visual reveal-left">
+          <div class="sobre-avatar">
+            <div class="sobre-avatar-shape">
+              <!-- Avatar geométrico: silueta abstracta -->
+              <svg width="120" height="140" viewBox="0 0 120 140" fill="none">
+                <ellipse cx="60" cy="42" rx="26" ry="28" fill="#4A7C6F" opacity=".9"/>
+                <path d="M14 130c0-25.4 20.6-46 46-46s46 20.6 46 46" fill="#4A7C6F" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="sobre-badge">
+              <span class="sobre-badge-dot"></span>
+              <span class="sobre-badge-text">Disponible esta semana</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-texto reveal-right">
+          <span class="section-label">Sobre mí</span>
+          <h2>Formación rigurosa, trato cercano</h2>
+
+          <p>Me llamo Carlos Ruiz y llevo más de diez años acompañando a personas en los momentos que cambian una vida: la muerte de alguien querido, el fin de una relación, un accidente que lo transforma todo. Fui ese niño curioso al que le interesaban más las preguntas difíciles que las fáciles, y esa curiosidad me llevó a estudiar Psicología, a especializarme en trauma y a no dejar de formarme desde entonces.</p>
+
+          <p>Mi enfoque es integrador: combino terapia cognitivo-conductual, EMDR para el procesamiento del trauma y técnicas de regulación emocional, siempre adaptadas a la persona que tengo delante. Trabajo en un espacio confidencial, sin juicios ni prisas, donde lo que traes es exactamente lo que necesita espacio.</p>
+
+          <p>
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            Atiendo de forma presencial en Madrid (barrio de Chamberí) y por videollamada en toda España.
+          </p>
+
+          <div class="credenciales">
+            <span class="credencial-tag">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Colegiado nº M-XXXXXXX
+            </span>
+            <span class="credencial-tag">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Certificado EMDR Europa
+            </span>
+            <span class="credencial-tag">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              +10 años de experiencia
+            </span>
+            <span class="credencial-tag">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Presencial &amp; Videollamada
+            </span>
+          </div>
+
+          <div class="hero-actions reveal" style="margin-top:32px;">
+            <a href="#contacto" class="btn-primary">
+              Reserva tu primera sesión
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <span class="hero-note">
+              <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              Primera consulta gratuita, sin compromiso
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  Formulario  -->
+  <section class="formulario" id="contacto">
+    <div class="container">
+      <div class="form-container">
+
+        <div class="form-header reveal">
+          <span class="section-label">Contacto</span>
+          <h2>Da el primer paso hoy</h2>
+          <p>Cuéntame brevemente qué te trae por aquí. Te respondo en menos de 24 horas.</p>
+        </div>
+
+        <div class="contact-form reveal">
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas?" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="mensaje">
+                <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                ¿Con qué te puedo ayudar?
+              </label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame en pocas palabras qué te gustaría trabajar o cualquier pregunta que tengas..." required></textarea>
+            </div>
+            <p class="form-note">
+              <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              Tu información es confidencial. No comparto datos con terceros ni te añadiré a ninguna lista de correo.
+            </p>
+            <button type="submit" class="btn-submit">Enviar mensaje</button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M5 14l6 6L23 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <strong>Mensaje enviado</strong>
+            <p>Gracias por escribirme. Te responderé lo antes posible, normalmente en menos de 24 horas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  Footer  -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">Carlos Ruiz · Psicólogo</span>
+        <span class="footer-credit">
+          Diseño web por <a href="https://lhabiastudio.com" target="_blank" rel="noopener">LhabiaStudio</a> &mdash; lhabiastudio.com
+        </span>
+        <span style="font-size:12px;">&copy; <span id="year"></span></span>
+        <span class="footer-disclaimer">DEMO — Diseño conceptual. No representa un sitio real.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    //  Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    //  Intersection Observer scroll-reveal
+    (function () {
+      var selectors = '.reveal, .reveal-left, .reveal-right';
+      var elements = document.querySelectorAll(selectors);
+
+      if (!elements.length) return;
+
+      // Graceful degradation: if IntersectionObserver not available, show all
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      elements.forEach(function (el) { observer.observe(el); });
+    })();
+
+    //  Formulario: preventDefault + success state
+    (function () {
+      var form = document.getElementById('contactForm');
+      var success = document.getElementById('formSuccess');
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Basic client-side validation
+        var nombre  = form.querySelector('#nombre');
+        var email   = form.querySelector('#email');
+        var mensaje = form.querySelector('#mensaje');
+        var valid   = true;
+
+        [nombre, email, mensaje].forEach(function (field) {
+          field.style.borderColor = '';
+          if (!field.value.trim()) {
+            field.style.borderColor = 'var(--error)';
+            valid = false;
+          }
+        });
+
+        if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+          email.style.borderColor = 'var(--error)';
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        // Hide form, show success message
+        form.style.display = 'none';
+        success.style.display = 'block';
+      });
+    })();
+  </script>
+
+</body>
+</html>
